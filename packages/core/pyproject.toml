@@ -28,7 +28,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-browser = ["playwright>=1.65.2"]
+browser = ["playwright>=1.65.3"]
 
 [project.urls]
 Homepage = "https://github.com/albertosca/moonlighter"
