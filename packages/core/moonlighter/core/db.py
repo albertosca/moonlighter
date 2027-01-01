@@ -4,7 +4,7 @@ import json
 import os
 from datetime import datetime
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, ClassVar, Self, override
+from typing import TYPE_CHECKING, Any, Self, override
 
 from peewee import (
     AutoField,
@@ -34,26 +34,18 @@ db = SqliteDatabase(None)  # initialized in init_db()
 
 
 class BaseModel(Model):
-    # peewee's ModelBase metaclass (peewee.py) synthesizes two things on every
-    # Model subclass at class-creation time that peewee's own bundled stubs
-    # (site-packages/peewee-stubs, vendored since peewee 4.1.1) don't declare:
-    # an implicit `id` AutoField primary key when no field declares
-    # primary_key=True, and a per-subclass `DoesNotExist` exception class. The
-    # stubs do declare Model's own `get_or_create` classmethod, but untyped.
-    # Before the stubs existed, `peewee.Model` resolved to `Any` (via this
-    # project's `ignore_missing_imports` fallback for `peewee.*`), so every one
-    # of these was silently Any-typed too.
+    # peewee's ModelBase metaclass adds an implicit `id` AutoField primary key to
+    # every Model subclass without an explicit one, and the vendored peewee-stubs
+    # don't declare it. They declare Model's `get_or_create` classmethod, but
+    # untyped.
     #
-    # `id` is declared for real: this is exactly what peewee already synthesizes
-    # for a model with no explicit primary key (see ModelBase.__new__), so it's
-    # behaviorally a no-op -- it only spells out, for the type checker, what was
-    # already happening at runtime. `DoesNotExist` and `get_or_create` are
-    # declared under TYPE_CHECKING only: real assignments would fight the
-    # metaclass's `DoesNotExist` and replace peewee's own `get_or_create`.
+    # `id` is declared for real: it is exactly what peewee already synthesizes
+    # (see ModelBase.__new__), so it only spells it out for the type checker.
+    # `get_or_create` is declared under TYPE_CHECKING only: a real assignment
+    # would replace peewee's own.
     id = AutoField()
 
     if TYPE_CHECKING:
-        DoesNotExist: ClassVar[type[Exception]]
 
         @classmethod
         @override
