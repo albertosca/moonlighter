@@ -9,30 +9,25 @@
       "properties": {
         "keywords": {
           "default": "",
-          "title": "Keywords",
           "type": "string"
         },
         "phase": {
           "default": "phase1",
-          "title": "Phase",
           "type": "string"
         }
       },
-      "title": "scan_and_evaluateArguments",
       "type": "object"
     },
     "name": "scan_and_evaluate",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "scan_and_evaluateOutput",
       "type": "object"
     },
     "title": null
@@ -46,11 +41,9 @@
     "inputSchema": {
       "properties": {
         "company": {
-          "title": "Company",
           "type": "string"
         },
         "source": {
-          "title": "Source",
           "type": "string"
         }
       },
@@ -58,21 +51,18 @@
         "source",
         "company"
       ],
-      "title": "scan_companyArguments",
       "type": "object"
     },
     "name": "scan_company",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "scan_companyOutput",
       "type": "object"
     },
     "title": null
@@ -87,47 +77,39 @@
       "properties": {
         "company": {
           "default": "",
-          "title": "Company",
           "type": "string"
         },
         "description": {
           "default": "",
-          "title": "Description",
           "type": "string"
         },
         "title": {
           "default": "",
-          "title": "Title",
           "type": "string"
         },
         "track": {
           "default": false,
-          "title": "Track",
           "type": "boolean"
         },
         "url": {
-          "title": "Url",
           "type": "string"
         }
       },
       "required": [
         "url"
       ],
-      "title": "add_jobArguments",
       "type": "object"
     },
     "name": "add_job",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "add_jobOutput",
       "type": "object"
     },
     "title": null
@@ -141,11 +123,9 @@
     "inputSchema": {
       "properties": {
         "job_id": {
-          "title": "Job Id",
           "type": "integer"
         },
         "page_text": {
-          "title": "Page Text",
           "type": "string"
         }
       },
@@ -153,21 +133,18 @@
         "job_id",
         "page_text"
       ],
-      "title": "verify_jobArguments",
       "type": "object"
     },
     "name": "verify_job",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "verify_jobOutput",
       "type": "object"
     },
     "title": null
@@ -189,8 +166,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Company"
+          "default": null
         },
         "job_id": {
           "anyOf": [
@@ -201,25 +177,21 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Job Id"
+          "default": null
         }
       },
-      "title": "archive_stale_jobsArguments",
       "type": "object"
     },
     "name": "archive_stale_jobs",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "archive_stale_jobsOutput",
       "type": "object"
     },
     "title": null
@@ -234,30 +206,25 @@
       "properties": {
         "limit": {
           "default": 20,
-          "title": "Limit",
           "type": "integer"
         },
         "status": {
           "default": "new",
-          "title": "Status",
           "type": "string"
         }
       },
-      "title": "list_jobsArguments",
       "type": "object"
     },
     "name": "list_jobs",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "list_jobsOutput",
       "type": "object"
     },
     "title": null
@@ -271,28 +238,24 @@
     "inputSchema": {
       "properties": {
         "id": {
-          "title": "Id",
           "type": "integer"
         }
       },
       "required": [
         "id"
       ],
-      "title": "get_jobArguments",
       "type": "object"
     },
     "name": "get_job",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "get_jobOutput",
       "type": "object"
     },
     "title": null
@@ -306,28 +269,24 @@
     "inputSchema": {
       "properties": {
         "job_id": {
-          "title": "Job Id",
           "type": "integer"
         }
       },
       "required": [
         "job_id"
       ],
-      "title": "prepare_applicationArguments",
       "type": "object"
     },
     "name": "prepare_application",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "prepare_applicationOutput",
       "type": "object"
     },
     "title": null
@@ -341,11 +300,9 @@
     "inputSchema": {
       "properties": {
         "job_id": {
-          "title": "Job Id",
           "type": "integer"
         },
         "page_text": {
-          "title": "Page Text",
           "type": "string"
         }
       },
@@ -353,21 +310,18 @@
         "job_id",
         "page_text"
       ],
-      "title": "prepare_application_from_pasteArguments",
       "type": "object"
     },
     "name": "prepare_application_from_paste",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "prepare_application_from_pasteOutput",
       "type": "object"
     },
     "title": null
@@ -380,21 +334,18 @@
     "icons": null,
     "inputSchema": {
       "properties": {},
-      "title": "get_pipelineArguments",
       "type": "object"
     },
     "name": "get_pipeline",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "get_pipelineOutput",
       "type": "object"
     },
     "title": null
@@ -408,28 +359,24 @@
     "inputSchema": {
       "properties": {
         "job_id": {
-          "title": "Job Id",
           "type": "integer"
         }
       },
       "required": [
         "job_id"
       ],
-      "title": "reopen_jobArguments",
       "type": "object"
     },
     "name": "reopen_job",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "reopen_jobOutput",
       "type": "object"
     },
     "title": null
@@ -443,21 +390,17 @@
     "inputSchema": {
       "properties": {
         "job_id": {
-          "title": "Job Id",
           "type": "integer"
         },
         "next_action": {
           "default": "",
-          "title": "Next Action",
           "type": "string"
         },
         "notes": {
           "default": "",
-          "title": "Notes",
           "type": "string"
         },
         "status": {
-          "title": "Status",
           "type": "string"
         }
       },
@@ -465,21 +408,18 @@
         "job_id",
         "status"
       ],
-      "title": "update_statusArguments",
       "type": "object"
     },
     "name": "update_status",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "update_statusOutput",
       "type": "object"
     },
     "title": null
@@ -494,16 +434,13 @@
       "properties": {
         "applied_at": {
           "default": "",
-          "title": "Applied At",
           "type": "string"
         },
         "job_id": {
-          "title": "Job Id",
           "type": "integer"
         },
         "notes": {
           "default": "",
-          "title": "Notes",
           "type": "string"
         },
         "reply_mailbox_unswept": {
@@ -515,33 +452,28 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Reply Mailbox Unswept"
+          "default": null
         },
         "status": {
           "default": "submitted",
-          "title": "Status",
           "type": "string"
         }
       },
       "required": [
         "job_id"
       ],
-      "title": "register_applicationArguments",
       "type": "object"
     },
     "name": "register_application",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "register_applicationOutput",
       "type": "object"
     },
     "title": null
@@ -554,21 +486,18 @@
     "icons": null,
     "inputSchema": {
       "properties": {},
-      "title": "list_answer_bankArguments",
       "type": "object"
     },
     "name": "list_answer_bank",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "list_answer_bankOutput",
       "type": "object"
     },
     "title": null
@@ -582,28 +511,24 @@
     "inputSchema": {
       "properties": {
         "question": {
-          "title": "Question",
           "type": "string"
         }
       },
       "required": [
         "question"
       ],
-      "title": "forget_answerArguments",
       "type": "object"
     },
     "name": "forget_answer",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "forget_answerOutput",
       "type": "object"
     },
     "title": null
@@ -616,21 +541,18 @@
     "icons": null,
     "inputSchema": {
       "properties": {},
-      "title": "setup_emailArguments",
       "type": "object"
     },
     "name": "setup_email",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "setup_emailOutput",
       "type": "object"
     },
     "title": null
@@ -643,21 +565,18 @@
     "icons": null,
     "inputSchema": {
       "properties": {},
-      "title": "bootstrap_cv_poolArguments",
       "type": "object"
     },
     "name": "bootstrap_cv_pool",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "bootstrap_cv_poolOutput",
       "type": "object"
     },
     "title": null
@@ -670,21 +589,18 @@
     "icons": null,
     "inputSchema": {
       "properties": {},
-      "title": "skip_cv_bootstrapArguments",
       "type": "object"
     },
     "name": "skip_cv_bootstrap",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "skip_cv_bootstrapOutput",
       "type": "object"
     },
     "title": null
@@ -697,21 +613,18 @@
     "icons": null,
     "inputSchema": {
       "properties": {},
-      "title": "sync_email_responsesArguments",
       "type": "object"
     },
     "name": "sync_email_responses",
     "outputSchema": {
       "properties": {
         "result": {
-          "title": "Result",
           "type": "string"
         }
       },
       "required": [
         "result"
       ],
-      "title": "sync_email_responsesOutput",
       "type": "object"
     },
     "title": null
