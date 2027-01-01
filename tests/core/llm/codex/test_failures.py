@@ -85,7 +85,7 @@ async def test_a_hung_codex_takes_its_children_down_too(tmp_path, monkeypatch):
     )
     fake_cli.chmod(0o755)
     monkeypatch.undo()
-    monkeypatch.setattr(codex.shutil, "which", lambda name: str(fake_cli))
+    monkeypatch.setattr(codex.shutil, "which", lambda name, path=None: str(fake_cli))
     monkeypatch.setenv("MOONLIGHTER_HOME", str(tmp_path / "home"))
 
     with pytest.raises(RuntimeError, match="did not answer"):
