@@ -25,8 +25,29 @@ _CODEX_STRIPPED_ENVIRONMENT = frozenset(
 _CODEX_LOGIN_TIMEOUT_SECONDS = 20.0
 
 
+def _is_script(executable: str) -> bool:
+    try:
+        with Path(executable).open("rb") as file:
+            return file.read(2) == b"#!"
+    except OSError:
+        return False
+
+
 def codex_executable() -> str | None:
-    return shutil.which("codex")
+    """The `codex` on PATH, passing over a script for a native binary further down.
+
+    The locked profile grants the directory of the file it starts, not of what a
+    script runs from there, and a wrapper can add flags that widen the call. With
+    nothing but scripts on PATH the first one is kept.
+    """
+    first = shutil.which("codex")
+    if first is None or not _is_script(first):
+        return first
+    for directory in filter(None, os.environ.get("PATH", "").split(os.pathsep)):
+        candidate = shutil.which("codex", path=directory)
+        if candidate is not None and not _is_script(candidate):
+            return candidate
+    return first
 
 
 async def _run_codex(
